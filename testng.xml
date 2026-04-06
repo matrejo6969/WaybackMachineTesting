@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Wayback Machine Test Suite" verbose="1">
+
+    <!-- ==========================================
+         Miguel's Tests - Homepage, Web Search, Video Search
+         ========================================== -->
+    <test name="Homepage Tests">
+        <classes>
+            <class name="homepageTesting"/>
+        </classes>
+    </test>
+
+    <test name="Web Search Tests">
+        <classes>
+            <class name="webSearchTesting"/>
+        </classes>
+    </test>
+
+    <test name="Video Search Tests">
+        <classes>
+            <class name="videoSearchTesting"/>
+        </classes>
+    </test>
+
+    <!-- ==========================================
+         Luke's Tests - Audio Search, Software Search, Image Search
+         ========================================== -->
+    <test name="Audio Search Tests">
+        <classes>
+            <class name="audioSearchTesting"/>
+        </classes>
+    </test>
+
+    <test name="Software Search Tests">
+        <classes>
+            <class name="softwareSearchTesting"/>
+        </classes>
+    </test>
+
+    <test name="Image Search Tests">
+        <classes>
+            <class name="imageSearchTesting"/>
+        </classes>
+    </test>
+
+    <!-- ==========================================
+         Tristan's Tests - Help, Sign Up, Upload
+         ========================================== -->
+    <test name="Help Search Tests">
+        <classes>
+            <class name="helpSearchTesting"/>
+        </classes>
+    </test>
+
+    <test name="Sign Up Tests">
+        <classes>
+            <class name="signupTesting"/>
+        </classes>
+    </test>
+
+    <test name="Upload Tests">
+        <classes>
+            <class name="uploadTesting"/>
+        </classes>
+    </test>
+
+</suite>
