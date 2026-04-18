@@ -16,7 +16,6 @@ public class uploadTesting
         //Main logic for taking screenshot to be called in each test
         TakesScreenshot screenshot = (TakesScreenshot) Driver;
         File src = screenshot.getScreenshotAs(OutputType.FILE);
-        // File des = new File("C:\\Users\\Tristan\\Desktop\\FGCU Classes\\Software Testing\\Project Screenshots\\" + fileName + ".png");
         File des = new File("C:\\Software Testing\\Screenshots\\" + fileName + ".png");
         FileHandler.copy(src, des);
     }
@@ -44,19 +43,28 @@ public class uploadTesting
     }
 
     public void Login() throws InterruptedException {
-        //Find login button and click on it
-        Driver.findElement(By.linkText("LOG IN")).click();
+        Thread.sleep(3000);
+
+        // Navigate directly to login page
+        Driver.get("https://archive.org/account/login");
+        Thread.sleep(3000);
+
+        // Check if we are already logged in by seeing if email input exists
+        WebElement emailInput = findShadowElement("#email-input");
+        if (emailInput == null) {
+            // Already logged in, skip login and go back to home
+            Driver.get("https://web.archive.org");
+            Thread.sleep(2000);
+            return;
+        }
+
+        // Not logged in, proceed with login
+        emailInput.sendKeys("TristanBrisker13@gmail.com");
         Thread.sleep(2000);
 
-        //Use the recursive script to navigate through the shadowroots and find email input
-        findShadowElement("#email-input").sendKeys("TristanBrisker13@gmail.com");
-        Thread.sleep(2000);
-
-        //Use the recursive script to navigate through the shadowroots and find password input
         findShadowElement("#password-input").sendKeys("Password1234#$!");
         Thread.sleep(2000);
 
-        //Use the recursive script to navigate through the shadowroots and find login button
         findShadowElement(".submit-btn").click();
         Thread.sleep(2000);
     }
@@ -85,6 +93,15 @@ public class uploadTesting
     @Test
     void Upload_Without_Login() throws InterruptedException, IOException
     {
+        // Close current browser and open a fresh one with no cookies/session
+        Driver.quit();
+        Driver = new ChromeDriver();
+        Driver.manage().window().maximize();
+
+        // Navigate to home page
+        Driver.get("https://web.archive.org");
+        Thread.sleep(3000); // Wait for page to fully load
+
         //Use function to find upload button
         findShadowElement("a.upload").click();
         Thread.sleep(2000);
@@ -101,11 +118,10 @@ public class uploadTesting
 
         //Use function to find upload button
         findShadowElement("a.upload").click();
-        Thread.sleep(2000);
+        Thread.sleep(5000); // Increased wait for upload page to fully load
 
         //Upload image
-        // String filepath = "C:\\Users\\Tristan\\Desktop\\FGCU Classes\\Software Testing\\Project Upload Files\\face.jfif";
-        String filepath = "C:\\Software Testing\\Upload Files\\face.jfif";
+        String filepath = "C:\\Software Testing\\Upload Files\\testimage.png";
         WebElement fileInput = findShadowElement("input[type='file']");
         fileInput.sendKeys(filepath);
         Thread.sleep(2000);
@@ -131,7 +147,7 @@ public class uploadTesting
         Driver.findElement(By.xpath("//*[@id=\"subjects\"]")).click();
         Thread.sleep(1000);
         Driver.findElement(By.xpath("//*[@id=\"subject_row\"]/input")).sendKeys("Image");
-        Thread.sleep(2000);
+        Thread.sleep(3000);
 
         //Find submit button and click on it
         Driver.findElement(By.id("upload_button")).click();
@@ -149,11 +165,10 @@ public class uploadTesting
 
         //Use function to find upload button
         findShadowElement("a.upload").click();
-        Thread.sleep(2000);
+        Thread.sleep(5000);
 
         //Upload video
-        // String filepath = "C:\\Users\\Tristan\\Desktop\\FGCU Classes\\Software Testing\\Project Upload Files\\webpage.webm";
-        String filepath = "C:\\Software Testing\\Upload Files\\webpage.webm";
+        String filepath = "C:\\Software Testing\\Upload Files\\testvideo.webm";
         WebElement fileInput = findShadowElement("input[type='file']");
         fileInput.sendKeys(filepath);
         Thread.sleep(2000);
@@ -197,11 +212,10 @@ public class uploadTesting
 
         //Use function to find upload button
         findShadowElement("a.upload").click();
-        Thread.sleep(2000);
+        Thread.sleep(5000);
 
         //Upload text file
-        // String filepath = "C:\\Users\\Tristan\\Desktop\\FGCU Classes\\Software Testing\\Project Upload Files\\Text File.txt";
-        String filepath = "C:\\Software Testing\\Upload Files\\Text File.txt";
+        String filepath = "C:\\Software Testing\\Upload Files\\example.txt";
         WebElement fileInput = findShadowElement("input[type='file']");
         fileInput.sendKeys(filepath);
         Thread.sleep(2000);
@@ -245,11 +259,10 @@ public class uploadTesting
 
         //Use function to find upload button
         findShadowElement("a.upload").click();
-        Thread.sleep(2000);
+        Thread.sleep(5000);
 
         //Upload word document
-        // String filepath = "C:\\Users\\Tristan\\Desktop\\FGCU Classes\\Software Testing\\Project Upload Files\\Word Document.docx";
-        String filepath = "C:\\Software Testing\\Upload Files\\Word Document.docx";
+        String filepath = "C:\\Software Testing\\Upload Files\\example.docx";
         WebElement fileInput = findShadowElement("input[type='file']");
         fileInput.sendKeys(filepath);
         Thread.sleep(2000);

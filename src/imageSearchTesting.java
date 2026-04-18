@@ -18,13 +18,12 @@ import org.testng.annotations.Test;
 // Uncomment the import above after adding the webdrivermanager dependency to pom.xml
 
 
+
 public class imageSearchTesting {
 
     WebDriver driver;
     WebDriverWait wait;
 
-
-    //This method runs before each test, It sets up the Chrome browser and initializes WebDriver.
 
     @BeforeMethod
     public void setUp() {
@@ -43,9 +42,6 @@ public class imageSearchTesting {
         wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
-
-    //This method runs after each test It closes the browser.
-
     @AfterMethod
     public void tearDown() {
         if (driver != null) {
@@ -54,7 +50,7 @@ public class imageSearchTesting {
     }
 
 
-    // Opens the Software media page.
+    // Opens the Image media page.
 
     public void openMediaPage(String mediaType) throws InterruptedException {
         driver.get("https://archive.org/details/" + mediaType);
@@ -63,7 +59,7 @@ public class imageSearchTesting {
     }
 
 
-    // Performs a search for software using a keyword.
+    // Performs a search for images using a keyword.
 
     public void openMediaSearch(String mediaType, String keyword) throws InterruptedException {
         String queryText = keyword + " AND mediatype:" + mediaType;
@@ -74,14 +70,14 @@ public class imageSearchTesting {
     }
 
 
-    // Checks if the page contains a specific keyword.
+    //Checks if the page contains a specific keyword.
 
     public boolean pageContainsText(String text) {
         return driver.getPageSource().toLowerCase().contains(text.toLowerCase());
     }
 
 
-    // Checks if the URL contains specific text.
+    //Checks if the URL contains specific text.
 
     public boolean urlContainsText(String text) {
         return driver.getCurrentUrl().toLowerCase().contains(text.toLowerCase());
@@ -106,34 +102,35 @@ public class imageSearchTesting {
     }
 
 
-    // Test 1: Verify Software page loads correctly.
+    // Test 1: Verify Image page loads correctly.
 
     @Test(priority = 1)
-    public void testSoftwareSearchPageLoads() throws InterruptedException {
-        openMediaPage("software");
+    public void testImageSearchPageLoads() throws InterruptedException {
+        openMediaPage("image");
         Thread.sleep(2000);
-        Assert.assertTrue(driver.getCurrentUrl().contains("software"));
+        Assert.assertTrue(driver.getCurrentUrl().contains("image"));
         Thread.sleep(2000);
     }
 
-    /*
-     * Test 2: Verify valid software search returns results.
-     */
+
+    // Test 2: Verify valid image search returns results.
+
     @Test(priority = 2)
-    public void testSoftwareSearchValid() throws InterruptedException {
-        openMediaSearch("software", "linux");
+    public void testImageSearchValid() throws InterruptedException {
+        openMediaSearch("image", "photo");
         Thread.sleep(2000);
-        Assert.assertTrue(searchExecuted("linux") && !noResultsMessageDisplayed());
+        Assert.assertTrue(searchExecuted("photo") && !noResultsMessageDisplayed());
         Thread.sleep(2000);
     }
 
-    // Test 3: Verify invalid software search is handled.
+
+    // Test 3: Verify invalid image search is handled.
 
     @Test(priority = 3)
-    public void testSoftwareSearchInvalid() throws InterruptedException {
-        openMediaSearch("software", "fakeSoftwareXYZ123");
+    public void testImageSearchInvalid() throws InterruptedException {
+        openMediaSearch("image", "nonexistentimage999");
         Thread.sleep(2000);
-        Assert.assertTrue(searchExecuted("fakeSoftwareXYZ123"));
+        Assert.assertTrue(searchExecuted("nonexistentimage999"));
         Thread.sleep(2000);
     }
 
@@ -141,21 +138,21 @@ public class imageSearchTesting {
     // Test 4: Verify URL updates after search.
 
     @Test(priority = 4)
-    public void testSoftwareSearchURL() throws InterruptedException {
-        openMediaSearch("software", "windows");
+    public void testImageSearchURL() throws InterruptedException {
+        openMediaSearch("image", "art");
         Thread.sleep(2000);
-        Assert.assertTrue(driver.getCurrentUrl().contains("software"));
+        Assert.assertTrue(driver.getCurrentUrl().contains("image"));
         Thread.sleep(2000);
     }
 
 
-    // Test 5: Verify search results exist for software search.
+    // Test 5: Verify image search results exist.
 
     @Test(priority = 5)
-    public void testSoftwareResultsExist() throws InterruptedException {
-        openMediaSearch("software", "windows");
+    public void testImageResultsExist() throws InterruptedException {
+        openMediaSearch("image", "art");
         Thread.sleep(2000);
-        Assert.assertTrue(searchExecuted("windows") && !noResultsMessageDisplayed());
+        Assert.assertTrue(searchExecuted("art") && !noResultsMessageDisplayed());
         Thread.sleep(2000);
     }
 }

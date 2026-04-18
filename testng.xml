@@ -6,6 +6,7 @@
     <!-- ==========================================
          Miguel's Tests - Homepage, Web Search, Video Search
          ========================================== -->
+
     <test name="Homepage Tests">
         <classes>
             <class name="homepageTesting"/>
